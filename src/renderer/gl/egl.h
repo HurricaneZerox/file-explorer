@@ -1,5 +1,7 @@
 #pragma once
 
+#ifdef __linux__
+
 #include <EGL/egl.h>
 #include <EGL/eglplatform.h>
 #include <cstdint>
@@ -55,3 +57,5 @@ public:
 };
 
 }
+
+#endif

@@ -1,0 +1,1 @@
+g++ src/main.cpp src/display/win32/win32.cpp -L"C:\Windows\System32\OpenGL32.Lib" -lOpenGL32 -lGdi32

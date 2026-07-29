@@ -8,6 +8,7 @@ namespace display {
 using screen_axis_t = uint32_t;
 
 class Display {
+    protected:
     bool closing = false;
 
     public:
@@ -19,7 +20,7 @@ class Display {
 
     std::function<void(uint32_t, uint32_t)> resize_callback;
 
-    void draw();
+    virtual void dispatch() = 0;
 
     void close() {
         closing = true;
@@ -41,7 +42,7 @@ class Display {
 
 static Display* display = nullptr;
 
-Display* create(const char* title);
+Display* create(const char* title, screen_axis_t width, screen_axis_t height);
     
 
 

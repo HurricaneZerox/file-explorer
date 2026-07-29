@@ -1,9 +1,10 @@
+#ifdef WAYLAND
+
 #include "../display.h"
 
 #include <cstdint>
 #include <cstring>
 #include <iostream>
-
 #include <stdexcept>
 #include <wayland-client-core.h>
 #include <wayland-client-protocol.h>
@@ -193,7 +194,7 @@ void Display::resize(screen_axis_t width, screen_axis_t height) {
     resize_callback(width, height);
 }
 
-void Display::draw() {
+void Display::dispatch() {
     wl_display_dispatch(wl_display);
 }
 
@@ -205,7 +206,9 @@ void* WaylandDisplay::surface() {
     return wl_surface;
 }
 
-Display* display::create(const char *title) {
-    display::display = new WaylandDisplay(200, 200, title);
+Display* display::create(const char *title, screen_axis_t width, screen_axis_t height) {
+    display::display = new WaylandDisplay(width, height, title);
     return display::display;
 }
+
+#endif
