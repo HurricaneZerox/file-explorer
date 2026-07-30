@@ -1,5 +1,4 @@
-#ifdef WAYLAND
-
+#ifdef __linux__
 #include "../display.h"
 
 #include <cstdint>
@@ -186,6 +185,7 @@ class WaylandDisplay : public Display {
     }
 
     void* surface() override;
+    void dispatch() override;
 };
 
 void Display::resize(screen_axis_t width, screen_axis_t height) {
@@ -194,7 +194,7 @@ void Display::resize(screen_axis_t width, screen_axis_t height) {
     resize_callback(width, height);
 }
 
-void Display::dispatch() {
+void WaylandDisplay::dispatch() {
     wl_display_dispatch(wl_display);
 }
 

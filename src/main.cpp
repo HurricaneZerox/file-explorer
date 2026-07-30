@@ -2,10 +2,16 @@
 #include <chrono>
 #include <cstdint>
 
+#define WAYLAND
 #include "display/display.h"
+
+
 #include "renderer/gl/egl.h"
-#include "renderer/gl/wgl.h"
 #include "renderer/gl/gl.h"
+
+#include "renderer/gl/interface.h"
+
+#include <GLES3/gl32.h>
 
 
 #include <iostream>
@@ -14,17 +20,14 @@ auto start_time = std::chrono::high_resolution_clock::now();
 
 int main(int argc, const char** argv) {
     display::Display* display = display::create("File Explorer", 800, 600);
-    /*egl::Context egl_ctx((EGLNativeDisplayType)display->display(), (EGLNativeWindowType)display->surface());
+    Context gl_bind = gl_init(display->display(), display->surface());
     display->set_resize_callback([&](uint32_t width, uint32_t height) {
-        egl_ctx.resize(width, height);
-    });*/
-    gl::WGL_Ctx gl_bind(display->surface());
+        gl_bind.resize(width, height);
+    });
 
     while (!display->should_close()) {
         glClearColor(1, 0, 0, 1);
         glClear(GL_COLOR_BUFFER_BIT);
-
-        std::cout << "DRAW\n";
 
         //gl::clear();
 
